@@ -1041,6 +1041,13 @@ describe(`OpenAPI ${version}`, () => {
     },
     {
       config: createConfig({
+        input: 'sse-item-schema.yaml',
+        output: 'sse-item-schema',
+      }),
+      description: 'SSE itemSchema',
+    },
+    {
+      config: createConfig({
         input: 'zoom-video-sdk.json',
         output: 'webhooks',
       }),

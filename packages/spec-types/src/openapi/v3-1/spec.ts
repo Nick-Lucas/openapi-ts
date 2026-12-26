@@ -929,6 +929,10 @@ export interface MediaTypeObject extends SpecExtensions {
    */
   examples?: Record<string, ExampleObject | ReferenceObject>;
   /**
+   * A schema describing each item within a sequential media type, such as `text/event-stream` or `application/jsonl`. Added in OpenAPI 3.2.
+   */
+  itemSchema?: SchemaObject;
+  /**
    * The schema defining the content of the request, response, or parameter.
    */
   schema?: SchemaObject;
