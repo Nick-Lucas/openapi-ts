@@ -46,6 +46,10 @@ export interface BaseDocument<TDocument = unknown>
    */
   contentMediaType?: string;
   /**
+   * The `contentSchema` keyword describes the structure of a string whose media type is given by `contentMediaType`. Tools SHOULD ignore it when `contentMediaType` is absent.
+   */
+  contentSchema?: TDocument;
+  /**
    * The `default` keyword specifies a default value. This value is not used to fill in missing values during the validation process. Non-validation tools such as documentation generators or form generators may use this value to give hints to users about how to use a value. However, `default` is typically used to express that if a value is missing, then the value is semantically the same as if the value was present with the default value. The value of `default` should validate against the schema in which it resides, but that isn't required.
    */
   default?: unknown;

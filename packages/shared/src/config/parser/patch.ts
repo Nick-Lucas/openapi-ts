@@ -11,7 +11,7 @@ import type {
 } from '../../openApi/types';
 
 export type PatchInputFn = (
-  spec: OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X,
+  spec: OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X,
 ) => void | Promise<void>;
 
 export type Patch =
@@ -57,7 +57,11 @@ export type Patch =
        * @param meta The OpenAPI meta object for the current version.
        */
       meta?: (
-        meta: OpenApiMetaObject.V2_0_X | OpenApiMetaObject.V3_0_X | OpenApiMetaObject.V3_1_X,
+        meta:
+          | OpenApiMetaObject.V2_0_X
+          | OpenApiMetaObject.V3_0_X
+          | OpenApiMetaObject.V3_1_X
+          | OpenApiMetaObject.V3_2_X,
       ) => void;
       /**
        * Patch OpenAPI operations in place. Each function receives the operation
@@ -111,7 +115,8 @@ export type Patch =
               operation:
                 | OpenApiOperationObject.V2_0_X
                 | OpenApiOperationObject.V3_0_X
-                | OpenApiOperationObject.V3_1_X,
+                | OpenApiOperationObject.V3_1_X
+                | OpenApiOperationObject.V3_2_X,
             ) => void | Promise<void>
           >
         | ((
@@ -120,7 +125,8 @@ export type Patch =
             operation:
               | OpenApiOperationObject.V2_0_X
               | OpenApiOperationObject.V3_0_X
-              | OpenApiOperationObject.V3_1_X,
+              | OpenApiOperationObject.V3_1_X
+              | OpenApiOperationObject.V3_2_X,
           ) => void | Promise<void>);
       /**
        * Patch OpenAPI parameters in place. The key is the parameter name, and the function receives the parameter object to modify directly.
@@ -134,7 +140,12 @@ export type Patch =
        */
       parameters?: Record<
         string,
-        (parameter: OpenApiParameterObject.V3_0_X | OpenApiParameterObject.V3_1_X) => void
+        (
+          parameter:
+            | OpenApiParameterObject.V3_0_X
+            | OpenApiParameterObject.V3_1_X
+            | OpenApiParameterObject.V3_2_X,
+        ) => void
       >;
       /**
        * Patch OpenAPI request bodies in place. The key is the request body name, and the function receives the request body object to modify directly.
@@ -148,7 +159,12 @@ export type Patch =
        */
       requestBodies?: Record<
         string,
-        (requestBody: OpenApiRequestBodyObject.V3_0_X | OpenApiRequestBodyObject.V3_1_X) => void
+        (
+          requestBody:
+            | OpenApiRequestBodyObject.V3_0_X
+            | OpenApiRequestBodyObject.V3_1_X
+            | OpenApiRequestBodyObject.V3_2_X,
+        ) => void
       >;
       /**
        * Patch OpenAPI responses in place. The key is the response name, and the function receives the response object to modify directly.
@@ -162,7 +178,12 @@ export type Patch =
        */
       responses?: Record<
         string,
-        (response: OpenApiResponseObject.V3_0_X | OpenApiResponseObject.V3_1_X) => void
+        (
+          response:
+            | OpenApiResponseObject.V3_0_X
+            | OpenApiResponseObject.V3_1_X
+            | OpenApiResponseObject.V3_2_X,
+        ) => void
       >;
       /**
        * Each function receives the schema object to be modified in place. Common
@@ -224,7 +245,8 @@ export type Patch =
               schema:
                 | OpenApiSchemaObject.V2_0_X
                 | OpenApiSchemaObject.V3_0_X
-                | OpenApiSchemaObject.V3_1_X,
+                | OpenApiSchemaObject.V3_1_X
+                | OpenApiSchemaObject.V3_2_X,
             ) => void | Promise<void>
           >
         | ((
@@ -232,7 +254,8 @@ export type Patch =
             schema:
               | OpenApiSchemaObject.V2_0_X
               | OpenApiSchemaObject.V3_0_X
-              | OpenApiSchemaObject.V3_1_X,
+              | OpenApiSchemaObject.V3_1_X
+              | OpenApiSchemaObject.V3_2_X,
           ) => void | Promise<void>);
       /**
        * Patch the OpenAPI version string. The function receives the current version and should return the new version string.

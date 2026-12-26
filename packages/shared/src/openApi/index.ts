@@ -3,6 +3,7 @@ import type { Context } from '../ir/context';
 import { parseV2_0_X } from './2.0.x';
 import { parseV3_0_X } from './3.0.x';
 import { parseV3_1_X } from './3.1.x';
+import { parseV3_2_X } from './3.2.x';
 import type { OpenApi } from './types';
 
 /**
@@ -21,8 +22,13 @@ export function parseOpenApiSpec(context: Context): Context {
     return context;
   }
 
-  if (satisfies(context.spec.openapi, '>=3.1.0')) {
+  if (satisfies(context.spec.openapi, '>=3.1.0 <3.2.0')) {
     parseV3_1_X(context as Context<OpenApi.V3_1_X>);
+    return context;
+  }
+
+  if (satisfies(context.spec.openapi, '>=3.2.0')) {
+    parseV3_2_X(context as Context<OpenApi.V3_2_X>);
     return context;
   }
 

@@ -12,7 +12,7 @@ export async function patchOpenApiSpec({
     return;
   }
 
-  const spec = _spec as OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X;
+  const spec = _spec as OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X;
 
   if (typeof patchOptions === 'function') {
     await patchOptions(spec);

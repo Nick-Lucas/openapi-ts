@@ -1,17 +1,21 @@
 import { Logger } from '@hey-api/codegen-core';
-import type { OpenAPIV3, OpenAPIV3_1 } from '@hey-api/spec-types';
+import type { OpenAPIV3, OpenAPIV3_1, OpenAPIV3_2 } from '@hey-api/spec-types';
 
 import type { AnyConfig } from '../../config/shared';
 import { Context } from '../../ir/context';
 import { parseOpenApiSpec } from '..';
 import { parseV3_0_X } from '../3.0.x';
 import { parseV3_1_X } from '../3.1.x';
+import { parseV3_2_X } from '../3.2.x';
 
 vi.mock('../3.0.x', () => ({
   parseV3_0_X: vi.fn(),
 }));
 vi.mock('../3.1.x', () => ({
   parseV3_1_X: vi.fn(),
+}));
+vi.mock('../3.2.x', () => ({
+  parseV3_2_X: vi.fn(),
 }));
 vi.mock('../../utils/config', () => {
   const config: Partial<AnyConfig> = {
@@ -252,5 +256,38 @@ describe('OpenAPI parser', () => {
     });
     parseOpenApiSpec(context);
     expect(parseV3_1_X).toHaveBeenCalled();
+  });
+
+  it('handles OpenAPI 3.2.0', () => {
+    const spec: OpenAPIV3_2.Document = {
+      info: {
+        title: '',
+        version: '1',
+      },
+      openapi: '3.2.0',
+    };
+    const context = new Context({
+      config: {
+        input: [],
+        logs: {},
+        // @ts-expect-error
+        output: {
+          case: undefined,
+          entryFile: false,
+          path: '',
+        },
+        // @ts-expect-error
+        parser: {},
+        pluginOrder: [],
+        plugins: {},
+      },
+      dependencies: {},
+      logger: new Logger(),
+      spec,
+    });
+    vi.mocked(parseV3_1_X).mockClear();
+    parseOpenApiSpec(context);
+    expect(parseV3_2_X).toHaveBeenCalled();
+    expect(parseV3_1_X).not.toHaveBeenCalled();
   });
 });

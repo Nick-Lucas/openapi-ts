@@ -178,7 +178,7 @@ function collectFiltersSetFromRegExpsOpenApiV3({
   includeSchemas,
   spec,
 }: CollectFiltersSetFromRegExps & {
-  spec: OpenApi.V3_0_X | OpenApi.V3_1_X;
+  spec: OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X;
 }): void {
   if ((excludeOperations.regexps.length || includeOperations.regexps.length) && spec.paths) {
     for (const entry of Object.entries(spec.paths)) {
@@ -264,7 +264,7 @@ function collectFiltersSetFromRegExps({
   spec,
   ...filters
 }: CollectFiltersSetFromRegExps & {
-  spec: OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X;
+  spec: OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X;
 }): void {
   if ('swagger' in spec) {
     collectFiltersSetFromRegExpsOpenApiV2({ ...filters, spec });
@@ -275,7 +275,7 @@ function collectFiltersSetFromRegExps({
 
 export function createFilters(
   config: Parser['filters'],
-  spec: OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X,
+  spec: OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X,
   logger: Logger,
 ): Filters {
   const eventCreateFilters = logger.timeEvent('create-filters');

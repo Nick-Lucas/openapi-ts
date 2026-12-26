@@ -89,6 +89,7 @@ export { parseOpenApiSpec } from './openApi';
 export { parseV2_0_X } from './openApi/2.0.x';
 export { parseV3_0_X } from './openApi/3.0.x';
 export { parseV3_1_X } from './openApi/3.1.x';
+export { parseV3_2_X } from './openApi/3.2.x';
 export type { OperationsStrategy } from './openApi/shared/locations';
 export type { OperationPathStrategy, OperationStructureStrategy } from './openApi/shared/locations';
 export { OperationPath, OperationStrategy } from './openApi/shared/locations';
