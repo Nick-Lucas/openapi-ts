@@ -160,12 +160,15 @@ export async function createClient({
       ],
       root: config.output.path,
     });
-    context = new Context<OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X, Config>({
+    context = new Context<
+      OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X,
+      Config
+    >({
       config,
       dependencies,
       logger,
       project,
-      spec: data as OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X,
+      spec: data as OpenApi.V2_0_X | OpenApi.V3_0_X | OpenApi.V3_1_X | OpenApi.V3_2_X,
     });
     const symbolFactory = new SymbolFactory({
       eventHooks: SymbolFactory.buildEventHooks([context.config.parser.hooks.events]),

@@ -8,3 +8,4 @@ export * as OpenApi from './openapi/union';
 export type * as OpenAPIV2 from './openapi/v2';
 export type * as OpenAPIV3 from './openapi/v3';
 export type * as OpenAPIV3_1 from './openapi/v3-1';
+export type * as OpenAPIV3_2 from './openapi/v3-2';

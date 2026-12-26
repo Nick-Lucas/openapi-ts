@@ -1,9 +1,10 @@
-import type { OpenAPIV2, OpenAPIV3, OpenAPIV3_1 } from '@hey-api/spec-types';
+import type { OpenAPIV2, OpenAPIV3, OpenAPIV3_1, OpenAPIV3_2 } from '@hey-api/spec-types';
 
 type AnySecurityScheme =
   | OpenAPIV2.SecuritySchemeObject
   | OpenAPIV3.SecuritySchemeObject
-  | OpenAPIV3_1.SecuritySchemeObject;
+  | OpenAPIV3_1.SecuritySchemeObject
+  | OpenAPIV3_2.SecuritySchemeObject;
 
 export function securitySchemeSignature(scheme: AnySecurityScheme): string | undefined {
   switch (scheme.type) {
