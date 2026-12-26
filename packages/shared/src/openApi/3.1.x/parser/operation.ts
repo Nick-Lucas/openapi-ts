@@ -171,7 +171,7 @@ function operationToIrOperation({
           context,
           schema: {
             description: responseObject.description,
-            ...contentToSchema({ content, context }),
+            ...contentToSchema({ content }),
           },
           state: undefined,
         }),
