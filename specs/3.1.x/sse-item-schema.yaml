@@ -94,6 +94,21 @@ paths:
                         enum:
                           - ping
                           - done
+  /events/any-json:
+    get:
+      operationId: anyJsonEvents
+      summary: Events whose data is JSON of any shape
+      responses:
+        '200':
+          description: Event stream
+          content:
+            text/event-stream:
+              itemSchema:
+                type: object
+                properties:
+                  data:
+                    type: string
+                    contentMediaType: application/json
   /events/undescribed:
     get:
       operationId: undescribedEvents

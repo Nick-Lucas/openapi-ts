@@ -79,6 +79,20 @@ export type ControlEventsResponses = {
 
 export type ControlEventsResponse = ControlEventsResponses[keyof ControlEventsResponses];
 
+export type AnyJsonEventsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: '/events/any-json';
+};
+
+export type AnyJsonEventsResponses = {
+  /**
+   * Event stream
+   */
+  200: unknown;
+};
+
 export type UndescribedEventsData = {
   body?: never;
   path?: never;

@@ -65,8 +65,8 @@ function eventDataFragments({
  *
  * The stream yields the `data` field of each event. That field is a string,
  * so a `contentSchema` with a JSON `contentMediaType` describes the value
- * after it is parsed. Kinds of event that say nothing about `data` are left
- * out.
+ * after it is parsed, and JSON without a `contentSchema` can be any value.
+ * Kinds of event that say nothing about `data` are left out.
  */
 function eventStreamItemToSchema({
   context,
@@ -93,7 +93,7 @@ function eventStreamItemToSchema({
     const isJson =
       data.contentMediaType !== undefined &&
       mediaTypeToIrMediaType({ mediaType: data.contentMediaType }) === 'json';
-    const schema = isJson && data.contentSchema ? data.contentSchema : data;
+    const schema = isJson ? (data.contentSchema ?? {}) : data;
     schemas.set(JSON.stringify(schema), schema);
   }
 
